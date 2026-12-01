@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Jika lolos validasi, simpan ke database
     if (empty($errors)) {
         // Panggil koneksi database
-        $conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/project_siruka/config/database.php';
+        $conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/database.php';
 
         // Query INSERT (kode_ruangan, lokasi, status_ruangan)
         $query = "INSERT INTO ruangan (kode_ruangan, lokasi, status_ruangan) VALUES (?, ?, ?)";

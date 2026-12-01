@@ -1,1 +1,0 @@
-<?php echo password_hash('abin1212', PASSWORD_BCRYPT) ?>

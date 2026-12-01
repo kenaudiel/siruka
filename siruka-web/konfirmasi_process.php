@@ -1,6 +1,6 @@
 <?php
 session_start();
-$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/project_siruka/config/database.php';
+$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/database.php';
 
 // Validasi akses login admin
 if (!isset($_SESSION['user_id'])) {

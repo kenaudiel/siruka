@@ -2,11 +2,11 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: /project_siruka/login.php");
+    header("Location: /siruka-project/siruka-web/login.php");
     exit;
 }
 
-$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/project_siruka/config/database.php';
+$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/database.php';
 
 $member_id = $_SESSION['user_id'];
 $agenda    = $_POST['agenda'];
