@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/database.php';
+$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/config/database.php';
 
 // Cek apakah user sudah login
 if (!isset($_SESSION['user_id'])) {
@@ -105,11 +105,19 @@ $total_rows = mysqli_num_rows($result);
                         <tbody id="historyTable">
                           <?php if ($total_rows > 0): ?>
                               <?php while ($row = mysqli_fetch_assoc($result)): 
-                                  $formatted_id = 'SRK-' . str_pad($row['id'], 3, '0', STR_PAD_LEFT);
-                                  
-                                  $datetime = strtotime($row['waktu_peminjaman']);
-                                  $tanggal_format = date('d M Y', $datetime);
-                                  $waktu_format = date('H.i', $datetime) . ' WIB';
+                                    // Amankan nilai ID, jika null/kosong jadikan 0
+                                    $id_peminjaman = $row['id'] ?? 0;
+                                    $formatted_id = 'SRK-' . str_pad($id_peminjaman, 3, '0', STR_PAD_LEFT);
+                                    
+                                    // Amankan juga kolom waktu_peminjaman jika sewaktu-waktu bernilai null
+                                    if (!empty($row['waktu_peminjaman'])) {
+                                        $datetime = strtotime($row['waktu_peminjaman']);
+                                        $tanggal_format = date('d M Y', $datetime);
+                                        $waktu_format = date('H.i', $datetime) . ' WIB';
+                                    } else {
+                                        $tanggal_format = '-';
+                                        $waktu_format = '-';
+                                    }
 
                                   // 1. AMBIL DARI KOLOM YANG BENAR: status_peminjaman
                                   $status_db = $row['status_peminjaman'] ?? 'diproses';

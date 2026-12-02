@@ -1,4 +1,4 @@
 <?php
-$baseurl = "http://localhost/siruka-project/siruka-web";
+$baseurl = "http://localhost:8080";
 
 ?>

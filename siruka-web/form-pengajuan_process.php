@@ -2,11 +2,11 @@
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header("Location: /siruka-project/siruka-web/login.php");
+    header("Location: /login.php");
     exit;
 }
 
-$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/database.php';
+$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/config/database.php';
 
 $member_id = $_SESSION['user_id'];
 $agenda    = $_POST['agenda'];
@@ -25,7 +25,7 @@ if ($stmt) {
     // 3. Eksekusi query INSERT
     if (mysqli_stmt_execute($stmt)) {
         // Jika berhasil, arahkan ke beranda atau halaman riwayat peminjaman
-        header("Location: /project_siruka/form-pengajuan.php");
+        header("Location: /form-pengajuan.php");
         exit;
     } else {
         echo "Gagal menyimpan data: " . mysqli_stmt_error($stmt);

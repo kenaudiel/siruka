@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/app.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/config/app.php';
 
 if (isset($_SESSION['user_id'])) {
     header('Location: beranda.php');

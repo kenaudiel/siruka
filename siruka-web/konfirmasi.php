@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/siruka-project/siruka-web/config/database.php';
+$conn = require_once $_SERVER['DOCUMENT_ROOT'] . '/config/database.php';
 
 // Cek apakah user sudah login
 if (!isset($_SESSION['user_id'])) {
@@ -12,7 +12,7 @@ if (!isset($_SESSION['user_id'])) {
 // Ambil data peminjaman dari database, bergabung dengan tabel user untuk mendapatkan nama peminjam
 $query = "SELECT p.id, p.ruangan_id, p.nama_kegiatan, p.kategori_kegiatan, p.waktu_peminjaman, p.status_peminjaman, u.nama AS nama_peminjam 
           FROM peminjaman p 
-          JOIN user u ON p.member_id = u.id 
+          JOIN _user u ON p.member_id = u.id 
           ORDER BY p.id DESC";
 $result = mysqli_query($conn, $query);
 
@@ -20,13 +20,21 @@ $requests = [];
 if ($result) {
     while ($row = mysqli_fetch_assoc($result)) {
         // Format ID pengajuan (contoh: PJ-2026-001)
-        $formatted_id = 'PJ-' . date('Y') . '-' . str_pad($row['id'], 3, '0', STR_PAD_LEFT);
+        $raw_id = $row['id'] ?? 0;
         
-        // Format tanggal dan waktu dari kolom DATETIME
-        $dt = strtotime($row['waktu_peminjaman']);
-        $tanggal = date('d F Y', $dt);
-        $waktu = date('H.i', $dt) . ' WIB';
+        // Format ID pengajuan (contoh: PJ-2026-001)
+        $formatted_id = 'PJ-' . date('Y') . '-' . str_pad($raw_id, 3, '0', STR_PAD_LEFT);
 
+        // Format tanggal dan waktu menggunakan DateTime object
+        if (!empty($row['waktu_peminjaman'])) {
+            $dt = new DateTime($row['waktu_peminjaman']);
+            $tanggal = $dt->format('d F Y');
+            $waktu = $dt->format('H.i') . ' WIB';
+        } else {
+            $tanggal = '-';
+            $waktu = '-';
+        }
+        
         // Mapping ENUM database ('diproses', 'disetujui', 'ditolak') ke tampilan UI
         $status_db = $row['status_peminjaman'];
         $status_display = 'Menunggu';
@@ -36,7 +44,7 @@ if ($result) {
 
         $requests[] = [
             "id" => $formatted_id,
-            "raw_id" => $row['id'], // ID asli untuk parameter database
+            "raw_id" => $row['id'], 
             "nama" => $row['nama_peminjam'],
             "ruangan" => $row['ruangan_id'],
             "tanggal" => $tanggal,

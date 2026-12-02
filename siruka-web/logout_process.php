@@ -13,6 +13,6 @@ if (ini_get("session.use_cookies")) {
     );
 }
 
-header("Location: /project_siruka/login.php");
+header("Location: /login.php");
 exit;
 ?>
