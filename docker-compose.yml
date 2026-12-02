@@ -1,0 +1,41 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: siruka-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./siruka-web:/var/www/html
+    environment:
+      APP_BASE_URL: http://localhost:8080
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: dbsiruka
+      DB_USER: root
+      DB_PASSWORD: ""
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: siruka-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes" 
+      MYSQL_DATABASE: dbsiruka
+    ports:
+      - "3306:3306"
+    volumes:
+      - siruka_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  siruka_db_data:
