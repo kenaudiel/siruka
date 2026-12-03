@@ -1,0 +1,25 @@
+name: CI/CD Pipeline for SIRUKA
+
+on:
+  push:
+    branches: [ "main" ] # Sesuaikan dengan nama branch utama Anda (misal: main atau master)
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+
+    steps:
+      # 1. Mengambil kode terbaru dari repository GitHub
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Menjalankan Docker Compose untuk membangun ulang container
+      - name: Run Docker Compose
+        run: |
+          echo "Menjalankan Docker Compose build..."
+          docker compose down
+          docker compose up --build -d
+          
+      # 3. Memeriksa status container yang sedang berjalan
+      - name: Check container status
+        run: docker ps
